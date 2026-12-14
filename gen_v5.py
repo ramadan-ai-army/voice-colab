@@ -5,6 +5,18 @@ try:
 except ImportError:
     os.system("pip -q install librosa")
     import librosa
+import sys, types
+try:
+    import wetext  # noqa
+except ImportError:
+    _w = types.ModuleType("wetext")
+    class _N:
+        def __init__(self, *a, **k):
+            pass
+        def normalize(self, s, *a, **k):
+            return s
+    _w.Normalizer = _N
+    sys.modules["wetext"] = _w
 from voxcpm import VoxCPM
 
 TOK = os.environ["GH_TOK"]
